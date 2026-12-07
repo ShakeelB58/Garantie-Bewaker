@@ -441,6 +441,17 @@ Zie de [publicatiechecklist](publicatie-checklist.md).
   https://play.google.com/store/apps/details?id=nl.bonvrij.app
 - Website: knoppen naar App Store én Google Play.
 
+## Na de lancering (2026-12-02 tot 2026-12-07)
+
+- Website: QR-code (alleen op de computer zichtbaar) naar **bonvrij.nl/download/**. Die pagina stuurt
+  iPhone naar de App Store en Android naar Google Play; op een computer toont hij beide knoppen.
+  Getest door de gebruiker met iPhone en Samsung: werkt.
+- Facebook-pagina **Bonvrij** aangemaakt (type Bedrijf, categorie App-pagina), met omslagfoto,
+  bio en de knop "Meer informatie" naar bonvrij.nl/download. Berichten in Facebook-groepen gaan via
+  het privé-account (groepen laten pagina's vaak niet toe).
+- Bio-links op Instagram en Facebook naar bonvrij.nl/download.
+- Reels-schema aangepast: Vervaagde bon (4-12), IMEI (8-12), Nieuwe telefoon (11-12), Privacy (15-12).
+
 ## 🚀 Lanceerdag (2026-11-27)
 
 - Website: officiële App Store- en Google Play-knoppen, groter en naast elkaar (ook op de telefoon).
