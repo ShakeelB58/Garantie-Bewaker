@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+.gift{position:absolute;font-size:250px;line-height:1}
+#tree{left:50%;top:640px;margin-left:-190px;font-size:380px;line-height:1}
+.snow{position:absolute;width:22px;height:22px;border-radius:50%;background:rgba(11,122,117,.16)}
+.mini{position:absolute;width:300px;padding:26px 24px 30px}
+.mini .t{font-size:24px}.mini .l{height:10px;margin:12px 0}.mini .tot{font-size:22px;margin-top:16px}
+#q{left:50%;top:1000px;margin-left:-120px;width:240px;height:240px;border-radius:50%;background:var(--red);color:#fff;font-size:170px;font-weight:700;text-align:center;line-height:240px;z-index:10}
+.scan{position:absolute;left:150px;right:150px;height:22px;background:#3FE0D0;box-shadow:0 0 80px 30px rgba(63,224,208,.6);border-radius:11px}
+#hl{position:absolute;left:40px;top:1070px;width:1240px;height:1200px;border:12px solid var(--teal);border-radius:44px;background:rgba(11,122,117,.06)}
+#cap{left:50%;bottom:150px;transform:translateX(-50%);width:max-content;max-width:960px;padding:22px 40px;background:#fff;border-radius:34px;font-weight:600;font-size:46px;line-height:1.25;color:var(--navy);text-align:center;box-shadow:0 12px 34px rgba(15,42,68,.18);z-index:60;display:none}
+#cap b{color:var(--teal)}
+</style></head><body><div id="stage">
+<div id="snow"></div>
+<div id="h1" class="abs head"></div><div id="s1" class="abs sub"></div>
+<div id="tree" class="abs">🎄</div>
+<div class="gift" id="g0" style="left:90px;top:1200px">🎁</div><div class="gift" id="g1" style="left:415px;top:1290px">🎁</div><div class="gift" id="g2" style="left:740px;top:1200px">🎁</div>
+<div id="minis"></div>
+<div id="q" class="abs">?</div>
+<div id="ph" class="abs phone"><div class="screen"><div class="island"></div>
+ <div id="sc" class="shot"><img src="a/2-scannen.png"><div id="line" class="scan"></div></div>
+ <div id="ct" class="shot"><img src="a/3-controleren.png"></div>
+ <div id="hm" class="shot"><img src="a/1-home.png"><div id="hl"></div></div>
+</div></div>
+<div id="cap" class="abs"></div>
+</div><script>
+window.SCENES=[[0,2.4],[2.4,5.3],[5.3,7.8],[7.8,10.4],[10.4,14.6],[14.6,17.5]];
+window.CAPS=[[0,2.3,"Kerstcadeaus gekocht? Leuk!"],[2.4,5.2,"Maar die bonnen raak je na de feestdagen zo kwijt."],[5.3,7.29,"Scan ze daarom meteen met Bonvrij."],[7.29,10.3,"Winkel, datum en prijs worden vanzelf ingevuld."],[10.4,13.13,"Moet er iets geruild worden, of gaat er iets kapot?"],[13.13,14.6,"Dan staat de bon klaar."],[14.6,17.4,"Bonvrij. Gratis, en zonder account."]];
+const STEM=location.hash=='#stem';
+function caps(t){const c=$('cap');let s='';if(STEM)for(const [a,b,x] of CAPS)if(t>=a&&t<b)s=x;c.style.display=s?'block':'none';c.innerHTML=s.replace(/Bonvrij/g,'<b>Bonvrij</b>');}
+addEnd('Al je kerstbonnen veilig op één plek');
+const H=[[0,2.4,'Cadeaus gekocht? 🎄','Leuk!'],[2.4,5.3,'Maar die bonnen…','…raak je na de feestdagen zo kwijt'],
+ [5.3,10.4,'Scan ze meteen','Winkel, datum en prijs: vanzelf ingevuld'],[10.4,14.6,'Ruilen of garantie?','De bon staat klaar in Bonvrij']];
+const flakes=[];for(let i=0;i<26;i++){const d=document.createElement('div');d.className='snow';$('snow').appendChild(d);flakes.push({d,x:(i*137)%1080,sp:120+(i%5)*40,o:(i*0.37)%1});}
+const shops=['SPEELGOED &amp; ZO','BOEKHUIS','ELEKTRO NOORD','MODEHUIS'];const minis=[];
+shops.forEach((s,i)=>{const d=document.createElement('div');d.className='mini receipt';
+ d.innerHTML=`<div class="t">${s}</div><div class="l"></div><div class="l" style="width:70%"></div><div class="l" style="width:85%"></div><div class="tot"><span>TOTAAL</span><span>€ ••,••</span></div>`;
+ $('minis').appendChild(d);minis.push({d,x:[120,620,140,600][i],y:[640,700,1000,1060][i],r:[-8,6,5,-6][i]});});
+function render(t){heads(t,H);caps(t);
+ flakes.forEach(f=>{const y=((t*f.sp/1920+f.o)%1)*1920;f.d.style.transform=`translate(${f.x+Math.sin(t*1.5+f.o*9)*30}px,${y}px)`;f.d.style.opacity=1-lin(t,4.8,5.3);});
+ const tr=lin(t,.1,.6);$('tree').style.opacity=tr*(1-lin(t,2.1,2.4));$('tree').style.transform=`scale(${0.4+0.6*back(tr)})`;
+ ['g0','g1','g2'].forEach((g,i)=>{const p=lin(t,.4+i*.25,.8+i*.25);$(g).style.opacity=p*(1-lin(t,2.1,2.4));$(g).style.transform=`translateY(${(1-back(p))*300}px) rotate(${Math.sin(t*5+i)*4}deg)`;});
+ minis.forEach((m,i)=>{const a=lin(t,2.5+i*.15,2.9+i*.15);const drift=lin(t,3.6,5.2);
+  m.d.style.opacity=a*(1-drift*0.9)*(t<5.3?1:0);
+  m.d.style.transform=`translate(${m.x+(i%2?1:-1)*drift*260}px,${m.y+(1-out(a))*-200+drift*drift*500}px) rotate(${m.r+drift*(i%2?40:-40)}deg)`;});
+ const q=lin(t,3.9,4.25);$('q').style.opacity=q*(1-lin(t,5.0,5.3));$('q').style.transform=`scale(${back(q)}) rotate(${Math.sin(lin(t,4.3,5)*Math.PI*4)*8}deg)`;
+ const po=win(t,5.3,14.8,.35,.35);$('ph').style.opacity=po;$('ph').style.transform=`translateY(${(1-out(lin(t,5.3,5.9)))*700}px)`;
+ const sl=lin(t,5.9,7.5);$('line').style.top=(1000+Math.sin(sl*Math.PI*2)*500)+'px';$('line').style.opacity=sl>0&&sl<1?1:0;
+ $('ct').style.opacity=lin(t,7.6,7.95);$('hm').style.opacity=lin(t,10.4,10.75);
+ const h=lin(t,11.2,11.6);$('hl').style.opacity=h*(0.75+0.25*Math.sin(t*6));
+ renderEnd(t,14.6);}
+window.render=render;render(0);</script></body></html>

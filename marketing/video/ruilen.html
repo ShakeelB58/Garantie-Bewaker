@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+.gift{position:absolute;top:860px;font-size:330px;line-height:1}
+#two{left:50%;top:1300px;margin-left:-110px;width:220px;height:120px;border-radius:60px;background:var(--teal);color:#fff;font-size:72px;font-weight:700;text-align:center;line-height:120px}
+#rc{left:50%;top:700px;width:520px;margin-left:-260px}
+#q{left:50%;top:1150px;margin-left:-120px;width:240px;height:240px;border-radius:50%;background:var(--red);color:#fff;font-size:170px;font-weight:700;text-align:center;line-height:240px}
+#ok{left:50%;top:1180px;margin-left:-150px;width:300px;height:300px;border-radius:50%;background:var(--teal);color:#fff;font-size:200px;font-weight:700;text-align:center;line-height:300px;box-shadow:0 30px 70px rgba(11,122,117,.35);z-index:20}
+#tap{left:540px;top:1254px}
+#cap{left:50%;bottom:150px;transform:translateX(-50%);width:max-content;max-width:960px;padding:22px 40px;background:#fff;border-radius:34px;font-weight:600;font-size:46px;line-height:1.25;color:var(--navy);text-align:center;box-shadow:0 12px 34px rgba(15,42,68,.18);z-index:60;display:none}
+#cap b{color:var(--teal)}
+</style></head><body><div id="stage">
+<div id="h1" class="abs head"></div><div id="s1" class="abs sub"></div>
+<div class="gift" id="g0" style="left:120px">🎁</div><div class="gift" id="g1" style="left:610px">🎁</div><div id="two" class="abs">2×</div>
+<div id="rc" class="abs receipt"><div class="t">ELEKTRO NOORD</div><div style="text-align:center;font-size:24px;color:#444;margin-top:8px">08-09-2026 &nbsp; 11:05</div>
+<div class="l"></div><div style="display:flex;justify-content:space-between;font-size:28px;color:#222"><span>Smartphone Nova 9</span><span>799,00</span></div><div class="l" style="width:70%"></div>
+<div class="tot"><span>TOTAAL</span><span>€ 799,00</span></div></div>
+<div id="q" class="abs">?</div>
+<div id="ph" class="abs phone"><div class="screen"><div class="island"></div>
+ <div id="hm" class="shot"><img src="a/1-home.png"></div>
+ <div id="pd" class="shot"><img src="a/4-product.png"></div>
+</div></div>
+<div id="tap" class="tap abs"></div>
+<div id="ok" class="abs">✓</div>
+<div id="cap" class="abs"></div>
+</div><script>
+window.SCENES=[[0,3.4],[3.4,6],[6,9.2],[9.2,12],[12,15]];
+window.CAPS=[[0,2.08,"Twee keer hetzelfde cadeau gekregen?"],[2.08,3.35,"Of past het niet?"],[3.4,5.9,"Om te ruilen vraagt de winkel vaak om de bon."],[6,7.22,"Staat hij in Bonvrij?"],[7.22,9.1,"Dan heb je hem zo gevonden."],[9.2,10.84,"Laat de bon zien in de winkel."],[10.84,11.95,"Zonder zoeken."],[12,14.5,"Bonvrij. Je bonnen altijd bij de hand."]];
+const STEM=location.hash=='#stem';
+function caps(t){const c=$('cap');let s='';if(STEM)for(const [a,b,x] of CAPS)if(t>=a&&t<b)s=x;c.style.display=s?'block':'none';c.innerHTML=s.replace(/Bonvrij/g,'<b>Bonvrij</b>');}
+addEnd('Je bonnen altijd bij de hand');
+const H=[[0,3.4,'Dubbel cadeau? 🎁','Of past het niet?'],[3.4,6,'Ruilen?','Dan vraagt de winkel vaak om de bon'],
+ [6,9.2,'Bon in Bonvrij?','Dan heb je hem zo gevonden'],[9.2,12,'Laat hem zien','In de winkel. Zonder zoeken.']];
+function render(t){heads(t,H);caps(t);
+ ['g0','g1'].forEach((g,i)=>{const p=lin(t,.2+i*.35,.7+i*.35);$(g).style.opacity=p*(1-lin(t,3.1,3.4));$(g).style.transform=`translateY(${(1-back(p))*300}px) rotate(${Math.sin(t*5+i*2)*5}deg)`;});
+ const tw=lin(t,1.3,1.6);$('two').style.opacity=tw*(1-lin(t,3.1,3.4));$('two').style.transform=`scale(${back(tw)})`;
+ const r=win(t,3.4,6,.35,.3);$('rc').style.opacity=r;$('rc').style.transform=`translateY(${(1-out(lin(t,3.4,3.9)))*80}px) rotate(-3deg)`;
+ const q=lin(t,4.2,4.55);$('q').style.opacity=q*(1-lin(t,5.7,6));$('q').style.transform=`scale(${back(q)}) rotate(${Math.sin(lin(t,4.6,5.4)*Math.PI*4)*8}deg)`;
+ const po=win(t,6,12.2,.35,.35);$('ph').style.opacity=po;
+ const tilt=ease(lin(t,9.2,9.8));
+ $('ph').style.transform=`translateY(${(1-out(lin(t,6,6.6)))*700+tilt*60}px) rotate(${tilt*-6}deg) scale(${1-tilt*0.06})`;
+ const tp=lin(t,7.2,7.7);$('tap').style.opacity=tp>0&&tp<1?Math.sin(tp*Math.PI):0;$('tap').style.transform=`scale(${0.6+tp*0.6})`;
+ $('pd').style.opacity=lin(t,7.6,7.95);
+ const k=lin(t,9.9,10.3);$('ok').style.opacity=k*(1-lin(t,11.7,12));$('ok').style.transform=`scale(${back(k)})`;
+ renderEnd(t,12);}
+window.render=render;render(0);</script></body></html>

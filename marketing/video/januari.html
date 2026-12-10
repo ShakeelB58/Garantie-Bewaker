@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+#calp{left:50%;top:640px;width:560px;margin-left:-280px;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(15,42,68,.2)}
+#calp .top{background:var(--red);color:#fff;font-weight:700;font-size:72px;letter-spacing:6px;text-align:center;padding:34px 0}
+#calp .body{font-size:250px;text-align:center;padding:40px 0 50px;line-height:1.1}
+#pdf{left:50%;top:620px;margin-left:-190px;width:380px;padding:36px 34px;z-index:20}
+#pdf .ic{width:120px;height:150px;border-radius:14px;background:#FBE9E7;position:relative;margin:0 auto}
+#pdf .ic span{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:700;font-size:30px;padding:4px 14px;border-radius:8px}
+#pdf .n{text-align:center;font-weight:600;font-size:34px;color:var(--navy);margin-top:22px}
+#pdf .m{text-align:center;font-size:26px;color:var(--muted);margin-top:4px}
+.scan{position:absolute;left:150px;right:150px;height:22px;background:#3FE0D0;box-shadow:0 0 80px 30px rgba(63,224,208,.6);border-radius:11px}
+#notif{left:50%;width:600px;margin-left:-300px;top:560px;background:rgba(255,255,255,.97);border-radius:40px;padding:26px 28px;display:flex;gap:22px;box-shadow:0 20px 50px rgba(15,42,68,.25);z-index:20}
+#notif img{width:84px;height:84px;border-radius:20px}
+#notif .nt{font-weight:600;font-size:30px;color:#111}
+#notif .nb{font-size:27px;color:#333;line-height:1.3;margin-top:4px}
+#notif .app{font-size:24px;color:#777;font-weight:500;margin-bottom:4px;display:flex;justify-content:space-between}
+#cap{left:50%;bottom:150px;transform:translateX(-50%);width:max-content;max-width:960px;padding:22px 40px;background:#fff;border-radius:34px;font-weight:600;font-size:46px;line-height:1.25;color:var(--navy);text-align:center;box-shadow:0 12px 34px rgba(15,42,68,.18);z-index:60;display:none}
+#cap b{color:var(--teal)}
+</style></head><body><div id="stage">
+<div id="h1" class="abs head"></div><div id="s1" class="abs sub"></div>
+<div id="calp" class="abs"><div class="top">JANUARI</div><div class="body">📦</div></div>
+<div id="ph" class="abs phone"><div class="screen"><div class="island"></div>
+ <div id="hm" class="shot"><img src="a/1-home.png"></div>
+ <div id="ct" class="shot"><img src="a/3-controleren.png"></div>
+ <div id="sc" class="shot"><img src="a/2-scannen.png"><div id="line" class="scan"></div></div>
+ <div id="hm2" class="shot"><img src="a/1-home.png"></div>
+</div></div>
+<div id="pdf" class="abs card"><div class="ic"><span>PDF</span></div><div class="n">factuur.pdf</div><div class="m">Elektro Noord · online</div></div>
+<div id="notif" class="abs"><img src="a/icoon-512.png"><div style="flex:1">
+ <div class="app"><span>BONVRIJ</span><span>nu</span></div>
+ <div class="nt">Herinnering: Draadloze koptelefoon</div>
+ <div class="nb">Je garantie-einddatum is 19 oktober 2028. Controleer je aankoopbewijs.</div></div></div>
+<div id="cap" class="abs"></div>
+</div><script>
+window.SCENES=[[0,4.2],[4.2,7],[7,9.5],[9.5,12.5],[12.5,17],[17,20.5]];
+window.CAPS=[[0,4.15,"Januari. Tijd om spullen terug te brengen, of garantie te claimen."],[4.2,5.19,"Online besteld?"],[5.19,7.16,"Zet de PDF-factuur in Bonvrij."],[7.16,9.46,"De gegevens worden overgenomen."],[9.5,10.71,"In de winkel gekocht?"],[10.71,12.4,"Scan gewoon de kassabon."],[12.5,13.98,"Zo staat alles op één plek."],[13.98,16.9,"Met een herinnering voordat je garantie afloopt."],[17,20.46,"Bonvrij. Gratis, zonder account en zonder reclame."]];
+const STEM=location.hash=='#stem';
+function caps(t){const c=$('cap');let s='';if(STEM)for(const [a,b,x] of CAPS)if(t>=a&&t<b)s=x;c.style.display=s?'block':'none';c.innerHTML=s.replace(/Bonvrij/g,'<b>Bonvrij</b>');}
+addEnd('Retour of garantie? Je bon staat klaar');
+const H=[[0,4.2,'Januari 📦','Retour of garantie claimen?'],[4.2,7,'Online besteld?','Zet de PDF-factuur in Bonvrij'],
+ [7,9.5,'Overgenomen ✓','Winkel, datum en prijs uit de PDF'],[9.5,12.5,'In de winkel gekocht?','Scan de kassabon'],[12.5,17,'Alles op één plek','Met een garantieherinnering']];
+function render(t){heads(t,H);caps(t);
+ const c=lin(t,.1,.6);$('calp').style.opacity=c*(1-lin(t,3.9,4.2));$('calp').style.transform=`scale(${0.5+0.5*back(c)}) rotate(${Math.sin(lin(t,1.2,2.2)*Math.PI*3)*4}deg)`;
+ const po=win(t,4.2,17.2,.35,.35);$('ph').style.opacity=po;$('ph').style.transform=`translateY(${(1-out(lin(t,4.2,4.8)))*700}px)`;
+ // pdf: verschijnt boven de telefoon en schuift erin
+ const pa=lin(t,4.8,5.2),pi=ease(lin(t,6.0,6.8));
+ $('pdf').style.opacity=pa*(1-lin(t,6.6,6.85));$('pdf').style.transform=`translateY(${(1-out(pa))*-120+pi*560}px) scale(${1-pi*0.55})`;
+ $('ct').style.opacity=lin(t,6.8,7.15);
+ $('sc').style.opacity=lin(t,9.5,9.85);
+ const sl=lin(t,10.0,12.2);$('line').style.top=(1000+Math.sin(sl*Math.PI*2)*500)+'px';$('line').style.opacity=sl>0&&sl<1?1:0;
+ $('hm2').style.opacity=lin(t,12.5,12.85);
+ const n=lin(t,13.6,14.1);$('notif').style.opacity=Math.min(n*2,1)*(1-lin(t,16.6,16.9));$('notif').style.transform=`translateY(${(1-back(n))*-260}px)`;
+ renderEnd(t,17);}
+window.render=render;render(0);</script></body></html>
