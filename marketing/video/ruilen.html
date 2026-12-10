@@ -23,16 +23,17 @@
 <div id="ok" class="abs">✓</div>
 <div id="cap" class="abs"></div>
 </div><script>
-window.SCENES=[[0,3.4],[3.4,6],[6,9.2],[9.2,12],[12,15]];
-window.CAPS=[[0,2.08,"Twee keer hetzelfde cadeau gekregen?"],[2.08,3.35,"Of past het niet?"],[3.4,5.9,"Om te ruilen vraagt de winkel vaak om de bon."],[6,7.22,"Staat hij in Bonvrij?"],[7.22,9.1,"Dan heb je hem zo gevonden."],[9.2,10.84,"Laat de bon zien in de winkel."],[10.84,11.95,"Zonder zoeken."],[12,14.5,"Bonvrij. Je bonnen altijd bij de hand."]];
+window.SCENES=[[0, 4.089], [4.089, 6.716], [6.716, 10.272], [10.272, 13.389], [13.389, 16.889]];
+window.CAPS=[[0, 1.63, "Dubbel cadeau gekregen?"], [1.63, 3.94, "Dít wil je weten voordat je gaat ruilen."], [4.09, 6.57, "Om te ruilen vraagt de winkel vaak om de bon."], [6.72, 8.21, "Staat hij in Bonvrij?"], [8.21, 10.12, "Dan heb je hem zo gevonden."], [10.27, 11.99, "Laat de bon zien in de winkel."], [11.99, 13.24, "Zonder zoeken."], [13.39, 16.54, "Bonvrij. Je bonnen altijd bij de hand."]];
 const STEM=location.hash=='#stem';
 function caps(t){const c=$('cap');let s='';if(STEM)for(const [a,b,x] of CAPS)if(t>=a&&t<b)s=x;c.style.display=s?'block':'none';c.innerHTML=s.replace(/Bonvrij/g,'<b>Bonvrij</b>');}
 addEnd('Je bonnen altijd bij de hand');
-const H=[[0,3.4,'Dubbel cadeau? 🎁','Of past het niet?'],[3.4,6,'Ruilen?','Dan vraagt de winkel vaak om de bon'],
+const H=[[0,3.4,'Dubbel cadeau? 🎁','Dít wil je weten voor je gaat ruilen'],[3.4,6,'Ruilen?','Dan vraagt de winkel vaak om de bon'],
  [6,9.2,'Bon in Bonvrij?','Dan heb je hem zo gevonden'],[9.2,12,'Laat hem zien','In de winkel. Zonder zoeken.']];
-function render(t){heads(t,H);caps(t);
- ['g0','g1'].forEach((g,i)=>{const p=lin(t,.2+i*.35,.7+i*.35);$(g).style.opacity=p*(1-lin(t,3.1,3.4));$(g).style.transform=`translateY(${(1-back(p))*300}px) rotate(${Math.sin(t*5+i*2)*5}deg)`;});
- const tw=lin(t,1.3,1.6);$('two').style.opacity=tw*(1-lin(t,3.1,3.4));$('two').style.transform=`scale(${back(tw)})`;
+function hook(t){if(t<.45){$('h1').style.opacity=1;$('h1').style.transform='none';if($('s1').textContent){$('s1').style.opacity=1;$('s1').style.transform='none';}}}
+function render(t){heads(t,H);caps(t);hook(t);
+ ['g0','g1'].forEach((g,i)=>{const p=lin(t,-.2+i*.2,.25+i*.2);$(g).style.opacity=p*(1-lin(t,3.1,3.4));$(g).style.transform=`translateY(${(1-back(p))*300}px) rotate(${Math.sin(t*5+i*2)*5}deg)`;});
+ const tw=lin(t,.8,1.1);$('two').style.opacity=tw*(1-lin(t,3.1,3.4));$('two').style.transform=`scale(${back(tw)})`;
  const r=win(t,3.4,6,.35,.3);$('rc').style.opacity=r;$('rc').style.transform=`translateY(${(1-out(lin(t,3.4,3.9)))*80}px) rotate(-3deg)`;
  const q=lin(t,4.2,4.55);$('q').style.opacity=q*(1-lin(t,5.7,6));$('q').style.transform=`scale(${back(q)}) rotate(${Math.sin(lin(t,4.6,5.4)*Math.PI*4)*8}deg)`;
  const po=win(t,6,12.2,.35,.35);$('ph').style.opacity=po;
@@ -42,4 +43,7 @@ function render(t){heads(t,H);caps(t);
  $('pd').style.opacity=lin(t,7.6,7.95);
  const k=lin(t,9.9,10.3);$('ok').style.opacity=k*(1-lin(t,11.7,12));$('ok').style.transform=`scale(${back(k)})`;
  renderEnd(t,12);}
+const OLDB=[0, 3.4, 6, 9.2, 12, 15],NEWB=[0, 4.089, 6.716, 10.272, 13.389, 16.889];
+function warp(t){for(let i=0;i<NEWB.length-1;i++){if(t<NEWB[i+1]||i==NEWB.length-2){return OLDB[i]+(t-NEWB[i])/(NEWB[i+1]-NEWB[i])*(OLDB[i+1]-OLDB[i]);}}}
+const _draw=render;render=t=>{_draw(warp(t));caps(t);};
 window.render=render;render(0);</script></body></html>

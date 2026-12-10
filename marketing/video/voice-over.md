@@ -46,31 +46,31 @@ Rustig voorlezen; de tijd geeft aan wanneer een zin begint. Pauzes (…) zijn be
 - **0:15** Even naar de winkel… en geregeld: een nieuwe tv!
 - **0:18** Bonvrij. Nooit meer zoeken naar je bon.
 
-## Sam deel 2 (20,5 sec.) — `bonvrij-sam2.mp4`
-- **0:00** Sam is terug! En Sam heeft een nieuwe koptelefoon.
-- **0:04** Drie maanden later… doet één kant het niet meer.
-- **0:07,5** Gelukkig zit er nog garantie op. Maar… waar is die bon?!
+## Sam deel 2 (22 sec., stem Pauline via ElevenLabs) — `bonvrij-sam2.mp4`
+- **0:00** Sam is terug… en het gaat wéér mis.
+- **0:03** Zijn nieuwe koptelefoon? Na drie maanden doet één kant het niet meer.
+- **0:06,5** Gelukkig zit er nog garantie op. Maar… waar is die bon?!
 - **0:11** Rustig, Sam. Je hebt Bonvrij. Daar staat de bon gewoon in.
-- **0:15** Even naar de winkel… en geregeld!
+- **0:15,5** Even naar de winkel… en geregeld!
 - **0:18** Bonvrij. Nooit meer zoeken naar je bon.
 
-## Kerst (17,5 sec.) — `bonvrij-kerst.mp4`
-- **0:00** Kerstcadeaus gekocht? Leuk!
-- **0:02,5** Maar die bonnen raak je na de feestdagen zo kwijt.
+## Kerst (20,5 sec., stem Pauline via ElevenLabs) — `bonvrij-kerst.mp4`
+- **0:00** Stop! Gooi die kerstbon niet weg.
+- **0:02,5** Die bonnen raak je na de feestdagen zo kwijt.
 - **0:05,5** Scan ze daarom meteen met Bonvrij. Winkel, datum en prijs worden vanzelf ingevuld.
-- **0:10,5** Moet er iets geruild worden, of gaat er iets kapot? Dan staat de bon klaar.
-- **0:14,5** Bonvrij. Gratis, en zonder account.
+- **0:11** Moet er iets geruild worden, of gaat er iets kapot? Dan staat de bon klaar.
+- **0:16,5** Bonvrij. Gratis, en zonder account.
 
-## Cadeau ruilen (15 sec.) — `bonvrij-ruilen.mp4`
-- **0:00** Twee keer hetzelfde cadeau gekregen? Of past het niet?
-- **0:03,5** Om te ruilen vraagt de winkel vaak om de bon.
-- **0:06** Staat hij in Bonvrij? Dan heb je hem zo gevonden.
-- **0:09** Laat de bon zien in de winkel. Zonder zoeken.
-- **0:12** Bonvrij. Je bonnen altijd bij de hand.
+## Cadeau ruilen (17 sec., stem Pauline via ElevenLabs) — `bonvrij-ruilen.mp4`
+- **0:00** Dubbel cadeau gekregen? Dít wil je weten voordat je gaat ruilen.
+- **0:04** Om te ruilen vraagt de winkel vaak om de bon.
+- **0:06,5** Staat hij in Bonvrij? Dan heb je hem zo gevonden.
+- **0:10** Laat de bon zien in de winkel. Zonder zoeken.
+- **0:13,5** Bonvrij. Je bonnen altijd bij de hand.
 
-## Retour in januari (20,5 sec.) — `bonvrij-januari.mp4`
-- **0:00** Januari. Tijd om spullen terug te brengen, of garantie te claimen.
-- **0:04** Online besteld? Zet de PDF-factuur in Bonvrij. De gegevens worden overgenomen.
-- **0:09,5** In de winkel gekocht? Scan gewoon de kassabon.
-- **0:12,5** Zo staat alles op één plek. Met een herinnering voordat je garantie afloopt.
-- **0:17** Bonvrij. Gratis, zonder account en zonder reclame.
+## Retour in januari (21,5 sec., stem Pauline via ElevenLabs) — `bonvrij-januari.mp4`
+- **0:00** Iets terugbrengen in januari? Doe dit eerst.
+- **0:03** Online besteld? Zet de PDF-factuur in Bonvrij. De gegevens worden overgenomen.
+- **0:09** In de winkel gekocht? Scan gewoon de kassabon.
+- **0:12** Zo staat alles op één plek. Met een herinnering voordat je garantie afloopt.
+- **0:16,5** Bonvrij. Gratis, zonder account en zonder reclame.

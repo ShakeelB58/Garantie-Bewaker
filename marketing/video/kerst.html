@@ -24,22 +24,23 @@
 </div></div>
 <div id="cap" class="abs"></div>
 </div><script>
-window.SCENES=[[0,2.4],[2.4,5.3],[5.3,7.8],[7.8,10.4],[10.4,14.6],[14.6,17.5]];
-window.CAPS=[[0,2.3,"Kerstcadeaus gekocht? Leuk!"],[2.4,5.2,"Maar die bonnen raak je na de feestdagen zo kwijt."],[5.3,7.29,"Scan ze daarom meteen met Bonvrij."],[7.29,10.3,"Winkel, datum en prijs worden vanzelf ingevuld."],[10.4,13.13,"Moet er iets geruild worden, of gaat er iets kapot?"],[13.13,14.6,"Dan staat de bon klaar."],[14.6,17.4,"Bonvrij. Gratis, en zonder account."]];
+window.SCENES=[[0, 2.589], [2.589, 5.561], [5.561, 11.321], [11.321, 16.415], [16.415, 20.538]];
+window.CAPS=[[0, 2.44, "Stop! Gooi die kerstbon niet weg."], [2.59, 5.41, "Die bonnen raak je na de feestdagen zo kwijt."], [5.56, 7.89, "Scan ze daarom meteen met Bonvrij."], [7.89, 11.17, "Winkel, datum en prijs worden vanzelf ingevuld."], [11.32, 14.41, "Moet er iets geruild worden, of gaat er iets kapot?"], [14.41, 16.26, "Dan staat de bon klaar."], [16.41, 20.19, "Bonvrij. Gratis, en zonder account."]];
 const STEM=location.hash=='#stem';
 function caps(t){const c=$('cap');let s='';if(STEM)for(const [a,b,x] of CAPS)if(t>=a&&t<b)s=x;c.style.display=s?'block':'none';c.innerHTML=s.replace(/Bonvrij/g,'<b>Bonvrij</b>');}
 addEnd('Al je kerstbonnen veilig op één plek');
-const H=[[0,2.4,'Cadeaus gekocht? 🎄','Leuk!'],[2.4,5.3,'Maar die bonnen…','…raak je na de feestdagen zo kwijt'],
+const H=[[0,2.4,'Gooi die kerstbon niet weg! 🎄',''],[2.4,5.3,'Na de feestdagen…','…ben je die bonnen zo kwijt'],
  [5.3,10.4,'Scan ze meteen','Winkel, datum en prijs: vanzelf ingevuld'],[10.4,14.6,'Ruilen of garantie?','De bon staat klaar in Bonvrij']];
 const flakes=[];for(let i=0;i<26;i++){const d=document.createElement('div');d.className='snow';$('snow').appendChild(d);flakes.push({d,x:(i*137)%1080,sp:120+(i%5)*40,o:(i*0.37)%1});}
 const shops=['SPEELGOED &amp; ZO','BOEKHUIS','ELEKTRO NOORD','MODEHUIS'];const minis=[];
 shops.forEach((s,i)=>{const d=document.createElement('div');d.className='mini receipt';
  d.innerHTML=`<div class="t">${s}</div><div class="l"></div><div class="l" style="width:70%"></div><div class="l" style="width:85%"></div><div class="tot"><span>TOTAAL</span><span>€ ••,••</span></div>`;
  $('minis').appendChild(d);minis.push({d,x:[120,620,140,600][i],y:[640,700,1000,1060][i],r:[-8,6,5,-6][i]});});
-function render(t){heads(t,H);caps(t);
+function hook(t){if(t<.45){$('h1').style.opacity=1;$('h1').style.transform='none';if($('s1').textContent){$('s1').style.opacity=1;$('s1').style.transform='none';}}}
+function render(t){heads(t,H);caps(t);hook(t);
  flakes.forEach(f=>{const y=((t*f.sp/1920+f.o)%1)*1920;f.d.style.transform=`translate(${f.x+Math.sin(t*1.5+f.o*9)*30}px,${y}px)`;f.d.style.opacity=1-lin(t,4.8,5.3);});
- const tr=lin(t,.1,.6);$('tree').style.opacity=tr*(1-lin(t,2.1,2.4));$('tree').style.transform=`scale(${0.4+0.6*back(tr)})`;
- ['g0','g1','g2'].forEach((g,i)=>{const p=lin(t,.4+i*.25,.8+i*.25);$(g).style.opacity=p*(1-lin(t,2.1,2.4));$(g).style.transform=`translateY(${(1-back(p))*300}px) rotate(${Math.sin(t*5+i)*4}deg)`;});
+ const tr=lin(t,-.2,.3);$('tree').style.opacity=tr*(1-lin(t,2.1,2.4));$('tree').style.transform=`scale(${0.4+0.6*back(tr)})`;
+ ['g0','g1','g2'].forEach((g,i)=>{const p=lin(t,-.1+i*.15,.3+i*.15);$(g).style.opacity=p*(1-lin(t,2.1,2.4));$(g).style.transform=`translateY(${(1-back(p))*300}px) rotate(${Math.sin(t*5+i)*4}deg)`;});
  minis.forEach((m,i)=>{const a=lin(t,2.5+i*.15,2.9+i*.15);const drift=lin(t,3.6,5.2);
   m.d.style.opacity=a*(1-drift*0.9)*(t<5.3?1:0);
   m.d.style.transform=`translate(${m.x+(i%2?1:-1)*drift*260}px,${m.y+(1-out(a))*-200+drift*drift*500}px) rotate(${m.r+drift*(i%2?40:-40)}deg)`;});
@@ -49,4 +50,7 @@ function render(t){heads(t,H);caps(t);
  $('ct').style.opacity=lin(t,7.6,7.95);$('hm').style.opacity=lin(t,10.4,10.75);
  const h=lin(t,11.2,11.6);$('hl').style.opacity=h*(0.75+0.25*Math.sin(t*6));
  renderEnd(t,14.6);}
+const OLDB=[0, 2.4, 5.3, 10.4, 14.6, 17.5],NEWB=[0, 2.589, 5.561, 11.321, 16.415, 20.538];
+function warp(t){for(let i=0;i<NEWB.length-1;i++){if(t<NEWB[i+1]||i==NEWB.length-2){return OLDB[i]+(t-NEWB[i])/(NEWB[i+1]-NEWB[i])*(OLDB[i+1]-OLDB[i]);}}}
+const _draw=render;render=t=>{_draw(warp(t));caps(t);};
 window.render=render;render(0);</script></body></html>

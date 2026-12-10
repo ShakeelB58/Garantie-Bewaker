@@ -32,15 +32,16 @@
  <div class="nb">Je garantie-einddatum is 19 oktober 2028. Controleer je aankoopbewijs.</div></div></div>
 <div id="cap" class="abs"></div>
 </div><script>
-window.SCENES=[[0,4.2],[4.2,7],[7,9.5],[9.5,12.5],[12.5,17],[17,20.5]];
-window.CAPS=[[0,4.15,"Januari. Tijd om spullen terug te brengen, of garantie te claimen."],[4.2,5.19,"Online besteld?"],[5.19,7.16,"Zet de PDF-factuur in Bonvrij."],[7.16,9.46,"De gegevens worden overgenomen."],[9.5,10.71,"In de winkel gekocht?"],[10.71,12.4,"Scan gewoon de kassabon."],[12.5,13.98,"Zo staat alles op één plek."],[13.98,16.9,"Met een herinnering voordat je garantie afloopt."],[17,20.46,"Bonvrij. Gratis, zonder account en zonder reclame."]];
+window.SCENES=[[0, 3.084], [3.084, 8.766], [8.766, 12.181], [12.181, 16.73], [16.73, 21.431]];
+window.CAPS=[[0, 1.78, "Iets terugbrengen in januari?"], [1.78, 2.93, "Doe dit eerst."], [3.08, 4.2, "Online besteld?"], [4.2, 6.62, "Zet de PDF-factuur in Bonvrij."], [6.62, 8.62, "De gegevens worden overgenomen."], [8.77, 9.96, "In de winkel gekocht?"], [9.96, 12.03, "Scan gewoon de kassabon."], [12.18, 13.89, "Zo staat alles op één plek."], [13.89, 16.58, "Met een herinnering voordat je garantie afloopt."], [16.73, 21.08, "Bonvrij. Gratis, zonder account en zonder reclame."]];
 const STEM=location.hash=='#stem';
 function caps(t){const c=$('cap');let s='';if(STEM)for(const [a,b,x] of CAPS)if(t>=a&&t<b)s=x;c.style.display=s?'block':'none';c.innerHTML=s.replace(/Bonvrij/g,'<b>Bonvrij</b>');}
 addEnd('Retour of garantie? Je bon staat klaar');
-const H=[[0,4.2,'Januari 📦','Retour of garantie claimen?'],[4.2,7,'Online besteld?','Zet de PDF-factuur in Bonvrij'],
+const H=[[0,4.2,'Iets terugbrengen? 📦','Doe dit eerst'],[4.2,7,'Online besteld?','Zet de PDF-factuur in Bonvrij'],
  [7,9.5,'Overgenomen ✓','Winkel, datum en prijs uit de PDF'],[9.5,12.5,'In de winkel gekocht?','Scan de kassabon'],[12.5,17,'Alles op één plek','Met een garantieherinnering']];
-function render(t){heads(t,H);caps(t);
- const c=lin(t,.1,.6);$('calp').style.opacity=c*(1-lin(t,3.9,4.2));$('calp').style.transform=`scale(${0.5+0.5*back(c)}) rotate(${Math.sin(lin(t,1.2,2.2)*Math.PI*3)*4}deg)`;
+function hook(t){if(t<.45){$('h1').style.opacity=1;$('h1').style.transform='none';if($('s1').textContent){$('s1').style.opacity=1;$('s1').style.transform='none';}}}
+function render(t){heads(t,H);caps(t);hook(t);
+ const c=lin(t,-.2,.3);$('calp').style.opacity=c*(1-lin(t,3.9,4.2));$('calp').style.transform=`scale(${0.5+0.5*back(c)}) rotate(${Math.sin(lin(t,1.2,2.2)*Math.PI*3)*4}deg)`;
  const po=win(t,4.2,17.2,.35,.35);$('ph').style.opacity=po;$('ph').style.transform=`translateY(${(1-out(lin(t,4.2,4.8)))*700}px)`;
  // pdf: verschijnt boven de telefoon en schuift erin
  const pa=lin(t,4.8,5.2),pi=ease(lin(t,6.0,6.8));
@@ -51,4 +52,7 @@ function render(t){heads(t,H);caps(t);
  $('hm2').style.opacity=lin(t,12.5,12.85);
  const n=lin(t,13.6,14.1);$('notif').style.opacity=Math.min(n*2,1)*(1-lin(t,16.6,16.9));$('notif').style.transform=`translateY(${(1-back(n))*-260}px)`;
  renderEnd(t,17);}
+const OLDB=[0, 4.2, 9.5, 12.5, 17, 20.5],NEWB=[0, 3.084, 8.766, 12.181, 16.73, 21.431];
+function warp(t){for(let i=0;i<NEWB.length-1;i++){if(t<NEWB[i+1]||i==NEWB.length-2){return OLDB[i]+(t-NEWB[i])/(NEWB[i+1]-NEWB[i])*(OLDB[i+1]-OLDB[i]);}}}
+const _draw=render;render=t=>{_draw(warp(t));caps(t);};
 window.render=render;render(0);</script></body></html>
