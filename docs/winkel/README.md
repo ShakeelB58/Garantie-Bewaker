@@ -10,7 +10,11 @@ Alle afbeeldingen bevatten alleen **fictieve gegevens** (verzonnen merken, winke
 | `google-play/feature-graphic-1024x500.png` | Google Play, feature-afbeelding | 1024×500 |
 | `google-play/icoon-512.png` | Google Play, app-icoon | 512×512 |
 
-Upload ze in de volgorde 1 t/m 6.
+Upload ze in de volgorde 1 t/m 7. Elke map met `-en` is de Engelse versie.
+
+Ontwerp (december 2026): lichte achtergrond, klein label boven een grote kop, een grote telefoon
+die onderaan uit beeld loopt en per foto één zwevend kaartje. Foto 4 (garantie kiezen) en 7
+(privacy) gebruiken de schermen uit `mobile/screenshots/raw/preview/`.
 
 ## Opnieuw maken (na een wijziging in de app)
 
@@ -18,7 +22,7 @@ Upload ze in de volgorde 1 t/m 6.
    schermen (`mobile/screenshots/raw/`) met de voorbeeldgegevens uit
    `mobile/lib/features/demo/demo_data.dart` en zet ze terug in de repository.
 2. `git pull`, daarna `python3 scripts/store_images.py` (vereist Python met Playwright).
-   Dat zet de koppen en het toestelkader eromheen en schrijft deze map opnieuw.
+   Dat zet de koppen, het toestelkader en de kaartjes eromheen en schrijft deze map opnieuw.
 
 In de testversie van de app (gestart met `flutter run`) staat onder **Instellingen → Testversie**
 de knop **Voorbeeldgegevens laden**, om dezelfde fictieve gegevens op je eigen toestel te zien.
