@@ -28,3 +28,8 @@ mobile/build/
 mobile/.dart_tool/
 mobile/coverage/
 __pycache__/
+
+# Video's en stemmen alleen op de Mac bewaren (niet naar GitHub)
+marketing/video/*.mp4
+marketing/video/elevenlabs/*.mp3
+marketing/video bewerkt en omslag foto/
