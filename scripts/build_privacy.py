@@ -34,6 +34,7 @@ for page_def in PAGES:
     body = body.replace(d["updated"], '<p class="updated"><em>' + d["updated"][7:], 1)
     body = re.sub(r"\[([^\]]+)\](?!\()", r'<span class="todo">[\1]</span>', body)
     up = d["up"]
+    home = up if d["lang"] == "nl" else up + "en/"
     other_href, other_label = d["other"]
     page = f"""<!doctype html>
 <html lang="{d['lang']}">
@@ -48,8 +49,8 @@ for page_def in PAGES:
 <body>
   <header class="site">
     <div class="wrap">
-      <a class="brand" href="{up}"><img src="{up}assets/logo.svg" alt=""><b>Bon<span>vrij</span></b></a>
-      <nav><a href="{up}">Home</a> <a href="{up}{other_href}" lang="{'en' if d['lang'] == 'nl' else 'nl'}">{other_label}</a></nav>
+      <a class="brand" href="{home}"><img src="{up}assets/logo.svg" alt=""><b>Bon<span>vrij</span></b></a>
+      <nav><a href="{home}">Home</a> <a href="{up}{other_href}" lang="{'en' if d['lang'] == 'nl' else 'nl'}">{other_label}</a></nav>
     </div>
   </header>
   <main class="wrap">
