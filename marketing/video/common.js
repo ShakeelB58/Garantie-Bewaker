@@ -5,9 +5,9 @@ const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const out=x=>1-Math.pow(1-x,3);
 const back=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const win=(t,a,b,fi=.35,fo=.35)=>Math.min(lin(t,a,a+fi),1-lin(t,b-fo,b));
-function addEnd(tag){const e=document.createElement('div');e.id='end';e.className='abs';
+function addEnd(tag,pills=['Gratis','Geen account','Geen reclame']){const e=document.createElement('div');e.id='end';e.className='abs';
  e.innerHTML=`<img src="a/icoon-512.png"><div class="name">Bon<span>vrij</span></div><div class="tag">${tag}</div>
- <div class="pills"><div class="pill">Gratis</div><div class="pill">Geen account</div><div class="pill">Geen reclame</div></div><div class="url">bonvrij.nl</div>`;
+ <div class="pills">${pills.map(p=>`<div class="pill">${p}</div>`).join('')}</div><div class="url">bonvrij.nl</div>`;
  $('stage').appendChild(e);}
 function renderEnd(t,a){const e=lin(t,a,a+.5);$('end').style.opacity=e;
  $('end').querySelector('img').style.transform=`scale(${0.5+0.5*back(e)})`;
